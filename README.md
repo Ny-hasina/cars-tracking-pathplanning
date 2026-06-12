@@ -12,12 +12,12 @@ autonomous_driving/
 ├── demo_static.py           ← Démo statique sans affichage (export PNG)
 ├── requirements.txt
 │
-├── perception/              ── Membre A — Perception & Tracking
+├── perception/              ── Membre ABOUBAKARI — Perception & Tracking
 │   ├── detector.py          ← Détection YOLOv8 (fallback simulateur)
 │   ├── tracker.py           ← Suivi multi-objets DeepSORT-like
 │   └── kalman_filter.py     ← Filtre de Kalman [x, y, vx, vy]
 │
-├── planning/                ── Membre B — Path Planning & Contrôle
+├── planning/                ── Membre ANDRIANJAKA — Path Planning & Contrôle
 │   ├── occupancy_grid.py    ← Grille d'occupation avec inflation
 │   ├── astar.py             ← Algorithme A* (4/8-connexité)
 │   └── trajectory.py        ← Splines cubiques + métriques
@@ -81,20 +81,20 @@ python main.py --save --frames 500
 Frame vidéo
     │
     ▼
-[Membre A] Détection (YOLOv8 / simulateur)
+[Membre ABOUBAKARI] Détection (YOLOv8 / simulateur)
     │  bbox, class, conf
     ▼
-[Membre A] Tracker multi-objets
+[Membre ABOUBAKARI] Tracker multi-objets
     │  IoU matching + Filtre de Kalman
     │  → position, vitesse estimée (km/h)
     ▼
-[Membre B] Grille d'occupation
+[Membre ANDRIANJAKA] Grille d'occupation
     │  Obstacles + zone de sécurité (inflation morphologique)
     ▼
-[Membre B] Planification A*
+[Membre ANDRIANJAKA] Planification A*
     │  Chemin discret ego → goal
     ▼
-[Membre B] Splines cubiques
+[Membre ANDRIANJAKA] Splines cubiques
     │  Trajectoire lisse + métriques
     ▼
 [Visu] Composition OpenCV

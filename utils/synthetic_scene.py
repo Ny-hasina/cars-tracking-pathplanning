@@ -1,22 +1,15 @@
-"""
-Module: synthetic_scene.py
-Générateur de scène synthétique pour tester le pipeline
-sans jeu de données réel (KITTI / nuScenes).
-"""
-
 import numpy as np
 import cv2
 import math
 
 
 class SyntheticVehicle:
-    """Véhicule simulé avec trajectoire paramétrique."""
 
     def __init__(self, x, y, angle, speed, color, width=70, height=38):
         self.x = float(x)
         self.y = float(y)
-        self.angle = float(angle)   # radians
-        self.speed = float(speed)   # px/frame
+        self.angle = float(angle)
+        self.speed = float(speed)
         self.color = color
         self.width = width
         self.height = height
@@ -26,7 +19,6 @@ class SyntheticVehicle:
         self.angle += self.turn_rate
         self.x += math.cos(self.angle) * self.speed
         self.y += math.sin(self.angle) * self.speed
-        # Rebondir sur les bords
         margin = 60
         if self.x < margin or self.x > frame_w - margin:
             self.angle = math.pi - self.angle
@@ -55,7 +47,6 @@ class SyntheticVehicle:
 
 
 class SyntheticScene:
-    """Génère une séquence de frames simulant une scène routière."""
 
     def __init__(self, width: int = 960, height: int = 540, n_vehicles: int = 5):
         self.width = width
@@ -82,30 +73,23 @@ class SyntheticScene:
         return vehicles
 
     def next_frame(self) -> tuple[np.ndarray, list[dict]]:
-        """
-        Génère la prochaine frame et retourne les détections ground-truth.
-        """
-        # Fond routier
+        
         frame = np.zeros((self.height, self.width, 3), dtype=np.uint8)
-        frame[:] = (50, 55, 45)  # Asphalte
+        frame[:] = (50, 55, 45)
 
-        # Lignes de route
         for lx in range(0, self.width, 80):
             cv2.line(frame, (lx, 0), (lx, self.height), (60, 65, 55), 1)
         for ly in range(0, self.height, 60):
             cv2.line(frame, (0, ly), (self.width, ly), (60, 65, 55), 1)
 
-        # Marquages centraux
         for lx in range(0, self.width, 100):
             cv2.line(frame, (lx, self.height//2 - 2), (lx + 50, self.height//2 - 2), (200, 200, 150), 2)
 
-        # Mettre à jour et dessiner les véhicules
         detections = []
         for v in self.vehicles:
             v.update(self.width, self.height)
             v.draw(frame)
             x1, y1, x2, y2 = v.bbox
-            # Ajouter du bruit à la bbox pour simuler les erreurs de détection
             noise = np.random.randint(-5, 6, 4)
             detections.append({
                 'bbox': [

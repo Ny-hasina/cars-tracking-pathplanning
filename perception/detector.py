@@ -1,15 +1,7 @@
-"""
-Module: detector.py
-Membre A — Perception & Tracking
-Détection de véhicules avec YOLOv8 (Ultralytics)
-Fallback: simulateur de détections pour les tests sans GPU
-"""
-
 import numpy as np
 import cv2
 
 
-# Identifiants COCO pour les véhicules
 VEHICLE_CLASSES = {
     2: 'car',
     3: 'motorcycle',
@@ -19,7 +11,6 @@ VEHICLE_CLASSES = {
 
 
 class YOLODetector:
-    """Détecteur de véhicules basé sur YOLOv8."""
 
     def __init__(self, model_name: str = 'yolov8n.pt', conf_threshold: float = 0.4):
         self.conf_threshold = conf_threshold
@@ -36,12 +27,7 @@ class YOLODetector:
             self.model = None
 
     def detect(self, frame: np.ndarray) -> list[dict]:
-        """
-        Détecte les véhicules dans une frame.
-
-        Returns:
-            Liste de dicts: {'bbox': [x1,y1,x2,y2], 'class_id': int, 'label': str, 'conf': float}
-        """
+        
         if self.model is None:
             return self._simulate_detections(frame)
 
@@ -64,12 +50,8 @@ class YOLODetector:
 
     @staticmethod
     def _simulate_detections(frame: np.ndarray) -> list[dict]:
-        """
-        Génère des détections simulées pour tester le pipeline
-        sans modèle YOLO (utile pour démo / CI).
-        """
+        
         h, w = frame.shape[:2]
-        # 3 véhicules simulés avec mouvement aléatoire faible
         rng = np.random.default_rng(seed=int(np.sum(frame[:10, :10])) % 1000)
         detections = []
         positions = [(w * 0.25, h * 0.5), (w * 0.55, h * 0.45), (w * 0.75, h * 0.55)]
