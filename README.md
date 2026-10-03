@@ -1,4 +1,4 @@
-# 🚗 Autonomous Driving — Cars Tracking & Path Planning
+# Autonomous Driving — Cars Tracking & Path Planning
 
 Projet académique Python 3.11 — Pipeline complet de conduite autonome.
 
